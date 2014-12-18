@@ -12,7 +12,11 @@ APPLPy is coded in Python 2 and requires Python 2.6 or later. The software has n
 
 ## Downloading APPLPy
 
-The latest version of APPLPy is v0.2.1, which was released on 18 November 2014. It is available for download from the [Python Package Index](https://pypi.python.org/pypi/APPLPy/0.2.1). Users who want the latest development version of APPLPy can also download source code from the [APPLPy Github repo](https://github.com/MthwRobinson/APPLPy). To install APPLPy, navigate to the location of the downloaded files and type 
+The latest version of APPLPy is v0.2.1, which was released on 18 November 2014. It is available for download from the [Python Package Index](https://pypi.python.org/pypi/APPLPy/0.2.1). Users who want the latest development version of APPLPy can also download source code from the [APPLPy Github repo](https://github.com/MthwRobinson/APPLPy) with the following command
+```
+$ git clone https://github.com/MthwRobinson/APPLPy.git
+```
+ To install APPLPy, navigate to the location of the downloaded files and type 
 ```shell
 $python setup.py install
 ``` 
