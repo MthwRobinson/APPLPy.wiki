@@ -189,3 +189,41 @@ In [17]: Convert(X)
 Out[17]: discrete pdf where {x->f(x)}:
 {0 -> 0.237304687500000},  {1 -> 0.395507812500000},  {2 -> 0.263671875000000},  {3 -> 0.0878906250000000},  {4 -> 0.0146484375000000},  {5 -> 0.000976562500000000}
 ```
+
+## Generating Latex Code
+
+APPLPy contains a procedure for generating the LaTeX code for a random variable
+
+### Syntax
+
+```python
+X.latex()
+```
+
+### Examples:
+
+```python
+In [3]: T=TriangularRV(1,4,6)
+
+In [4]: T.display()
+continuous pdf
+for 1 <= x <= 4
+---------------------------
+2⋅x   2 
+─── - ──
+ 15   15
+---------------------------
+ 
+ 
+for 4 <= x <= 6
+---------------------------
+  x   6
+- ─ + ─
+  5   5
+---------------------------
+ 
+
+In [5]: T.latex()
+Out[5]: '\\begin{cases} \\frac{2 x}{15} - 0.133333333333333 & \\text{for}\\: x \\geq 1 \\\\- \\frac{x}{5} + 1.2 & \\text{for}\\: x \\geq 4 \\\\0 & \\text{otherwise} \\end{cases}'
+```
+
