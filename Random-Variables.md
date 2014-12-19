@@ -51,13 +51,15 @@ discrete pdf where {x->f(x)}:
 APPLPy comes has pre-coded a number of commonly used distribution in order to streamline the creation of random variables. The types of distributions included in APPLPy are listed below using the synax required to generate them. Each distribution is coded as a sub-class of the main random variable class. In distributions whose parameters have restrictions, the relevant assumptions have been built into the sub-class. For instance, the ExponentialRV class assumes that the parameter is a positive number and that the distribution is defined for positive real numbers. If the distribution is called with no arguments, then a distribution with unspecified parameters is returned. The following sytax shows how to generate a fully specified, partially specified, and unspecified Weibull distribution. Note that lambda cannot be used as a parameter, because `lambda` is a predefined Python keyword used to create an inline function. For a full list of distribution types, type `Menu()` in an APPLPy session. Also note that rational inputs must be in the form of a SymPy rational number. Python will automatically evaluate any input that is given using the division operator. For instance, entering the command `ExponentialRV(1/3)` will result in the creation of an exponential random variable with a parameter equal to 0.333333. The syntax required to produced an Exponential distribution using a rational parameter value is `ExponentialRV(Rational(1,3))`.
 
 Continuous Distributions:
-    ArcSinRV(),ArcTanRV(alpha,phi),BetaRV(alpha,beta)CauchyRV(a,alpha),ChiRV(N),ChiSquareRV(N),ErlangRV(theta,N)
-ErrorRV(mu,alpha,d),ErrorIIRV(a,b,c),ExponentialRV(theta),ExponentialPowerRV(theta,kappa)
-ExtremeValueRV(alpha,beta),FRV(n1,n2),GammaRV(theta,kappa),GompertzRV(theta,kappa)
-GeneralizedParetoRV(theta,delta,kappa),IDBRV(theta,delta,kappa),InverseGaussianRV(theta,mu),
-InverseGammaRV(alpha,beta),KSRV(n),LaPlaceRV(omega,theta),LogGammaRV(alpha,beta),LogisticRV(kappa,theta)
-LogLogisticRV(theta,kappa),LogNormalRV(mu,sigma),LomaxRV(kappa,theta),MakehamRV(theta,delta,kappa)
-MuthRV(kappa),NormalRV(mu,sigma),ParetoRV(theta,kappa),RayleighRV(theta),TriangularRV(a,b,c)
+ArcSinRV(),ArcTanRV(alpha,phi),BetaRV(alpha,beta),CauchyRV(a,alpha),ChiRV(N),
+ChiSquareRV(N),ErlangRV(theta,N)ErrorRV(mu,alpha,d),ErrorIIRV(a,b,c),
+ExponentialRV(theta),ExponentialPowerRV(theta,kappa),ExtremeValueRV(alpha,beta),
+FRV(n1,n2),GammaRV(theta,kappa),GompertzRV(theta,kappa),
+GeneralizedParetoRV(theta,delta,kappa),IDBRV(theta,delta,kappa),
+InverseGaussianRV(theta,mu),InverseGammaRV(alpha,beta),KSRV(n),LaPlaceRV(omega,theta),
+LogGammaRV(alpha,beta),LogisticRV(kappa,theta),LogLogisticRV(theta,kappa),
+LogNormalRV(mu,sigma),LomaxRV(kappa,theta),MakehamRV(theta,delta,kappa),MuthRV(kappa),
+NormalRV(mu,sigma),ParetoRV(theta,kappa),RayleighRV(theta),TriangularRV(a,b,c)
 TRV(N),UniformRV(a,b),WeibullRV(theta,kappa)
 
 Discrete Distributions:
