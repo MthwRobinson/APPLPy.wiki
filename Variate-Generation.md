@@ -7,7 +7,7 @@ The random variable class contains a procedure designed to produce random variat
 ### Syntax
 
 ```python
-X.variate(n,s,sensitivity,method)
+X.variate(n=1,s=None,sensitivity=None,method='newton-raphson')
 ```
 
 ### Arguments:
