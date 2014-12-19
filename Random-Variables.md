@@ -152,3 +152,40 @@ continuous pdf with support [0, 10]
 is not valid
 
 ```
+
+## Converting Between Discrete RV Represenatations
+
+This procedure transforms discrete random variables with a functional representation into discrete random variables with a PMF representation. 
+
+### Syntax
+
+```python
+Convert(X,inc=1)
+```
+
+### Arguments
+
+1. X: a discrete random variable with a functional representation. Note, `Convert` does not work on discrete random variables with infinite support
+
+2. inc (default: 1): the interval between values in the discrete random variable
+
+### Examples:
+
+```python
+In [15]: X=BinomialRV(5,0.25)
+
+In [16]: X.display()
+Discrete pdf
+for 0 <= x <= 5
+---------------------------
+        x     -x + 5
+120⋅0.25 ⋅0.75      
+────────────────────
+    x!⋅(-x + 5)!    
+---------------------------
+ 
+
+In [17]: Convert(X)
+Out[17]: discrete pdf where {x->f(x)}:
+{0 -> 0.237304687500000},  {1 -> 0.395507812500000},  {2 -> 0.263671875000000},  {3 -> 0.0878906250000000},  {4 -> 0.0146484375000000},  {5 -> 0.000976562500000000}
+```
