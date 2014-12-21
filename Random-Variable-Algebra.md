@@ -153,142 +153,162 @@ log (x)   3⋅log(3)⋅log(x)   9⋅log (3)
 
 ```
 
-## Maximum and Minimum
+***
+# RV Algebra with APPL Syntax
 
-### Syntax and Behavior
+The `+`,`-`,`*` and `/` operators call the `Convolution` and `Product` procedures to compute sums and products of random variables. These procedures are detailed below. In the Maple implementation of APPL, users call the functions explicitly instead of using operators. APPLPy continues to support the use of traditional APPL syntax, as well as the use of operators.
 
-The `Maximum` and `Minimum` procedures compute the distribution of the maximum and minimum of a series of random variables. These procedures can accept a variable number of arguments. For instance, `Maximum(X,Y)` can be entered to compute the maximum of two random variables and `Maximum(W,X,Y,Z)` can be enteredto compute the maximum of four random variables. `MaximumIID(X,n)` and `MinimumIID(X,n)` can be used to compute the maximum or minimum of n IID random variables.
+## Convolution
+
+The convolution procedures allows for the summation of two random variables. For lifetime distributions, convolutions are computed directly. However, for all other distributions, the convolution is computed by first finding the product of exp(X) and exp(Y), and then transforming the result. `ConvolutionIID(X,n)` computes the convolution of n IID random variables.
+
+### Syntax
+
+```python
+Convolution(X,Y)
+ConvolutionIID(X,n)
+```
 
 ### Examples
 
 ```python
-In [34]: X=TriangularRV(Rational(2),Rational(4),Rational(6))
+In [49]: U=UniformRV(Rational(1),Rational(2))
 
-In [35]: Y=TriangularRV(Rational(3),Rational(5),Rational(7))
+In [50]: U2=UniformRV(Rational(3),Rational(4))
 
-In [36]: Z=TriangularRV(Rational(4),Rational(5),Rational(9))
+In [51]: # Compute the convolution of two random variables
 
-In [37]: # Compute the maximum of two random variables
+In [52]: Z=Convolution(U,U2)
 
-In [38]: A=Maximum(X,Y)
-
-In [39]: A.display()
+In [53]: Z.display()
 continuous pdf
-for 3 <= x <= 4
----------------------------
-          ⎛ 2          ⎞             ⎛ 2          ⎞
-(2⋅x - 6)⋅⎝x  - 4⋅x + 4⎠   (2⋅x - 4)⋅⎝x  - 6⋅x + 9⎠
-──────────────────────── + ────────────────────────
-           64                         64           
----------------------------
- 
- 
 for 4 <= x <= 5
 ---------------------------
-             ⎛ 2          ⎞             ⎛ 2            ⎞
-  (2⋅x - 12)⋅⎝x  - 6⋅x + 9⎠   (2⋅x - 6)⋅⎝x  - 12⋅x + 28⎠
-- ───────────────────────── - ──────────────────────────
-              64                          64            
+   ⎛ x⎞    
+log⎝ℯ ⎠ - 4
 ---------------------------
  
  
 for 5 <= x <= 6
 ---------------------------
-           ⎛ 2            ⎞              ⎛ 2            ⎞
-(2⋅x - 14)⋅⎝x  - 12⋅x + 28⎠   (2⋅x - 12)⋅⎝x  - 14⋅x + 41⎠
-─────────────────────────── + ───────────────────────────
-             64                            64            
----------------------------
- 
- 
-for 6 <= x <= 7
----------------------------
-  x   7
-- ─ + ─
-  4   4
+     ⎛ x⎞    
+- log⎝ℯ ⎠ + 6
 ---------------------------
  
 
-In [40]: # Compute the minimum of three random variables 
+In [54]: # Compute the convolution of three IID random variables
 
-In [41]: B=Minimum(X,Y,Z)
+In [55]: Z=ConvolutionIID(U,3)
 
-In [42]: B.display()
+In [56]: Z.display()
 continuous pdf
-for 2 <= x <= 3
----------------------------
-x   1
-─ - ─
-4   2
----------------------------
- 
- 
 for 3 <= x <= 4
 ---------------------------
-x   1
-─ - ─
-4   2
+   2⎛ x⎞                
+log ⎝ℯ ⎠        ⎛ x⎞   9
+──────── - 3⋅log⎝ℯ ⎠ + ─
+   2                   2
 ---------------------------
  
  
 for 4 <= x <= 5
 ---------------------------
-          ⎛ 4       3       2           ⎞   ⎛ 2           ⎞ ⎛   3       2     
-(2⋅x - 8)⋅⎝x  - 10⋅x  + 21⋅x  + 20⋅x - 4⎠   ⎝x  - 8⋅x + 11⎠⋅⎝4⋅x  - 30⋅x  + 42
-───────────────────────────────────────── + ──────────────────────────────────
-                   320                                         320            
-
-       ⎞
-⋅x + 20⎠
-────────
-        
+     2⎛ x⎞        ⎛ x⎞   39
+- log ⎝ℯ ⎠ + 9⋅log⎝ℯ ⎠ - ──
+                         2 
 ---------------------------
  
  
 for 5 <= x <= 6
 ---------------------------
-             ⎛ 4       3       2           ⎞   ⎛ 2            ⎞ ⎛   3       2 
-  (2⋅x - 18)⋅⎝x  - 10⋅x  + 21⋅x  + 20⋅x - 4⎠   ⎝x  - 18⋅x + 81⎠⋅⎝4⋅x  - 30⋅x  
-- ────────────────────────────────────────── - ───────────────────────────────
-                     1280                                          1280       
-
-           ⎞
-+ 42⋅x + 20⎠
-────────────
-            
----------------------------
- 
-
-In [43]: # Compute the maximum of 3 IID random variables
-
-In [44]: C=MaximumIID(X,3)
-
-In [45]: C.display()
-continuous pdf
-for 2 <= x <= 4
----------------------------
-          ⎛ 4      3       2            ⎞   ⎛ 2          ⎞ ⎛   3       2      
-(2⋅x - 4)⋅⎝x  - 8⋅x  + 24⋅x  - 32⋅x + 16⎠   ⎝x  - 4⋅x + 4⎠⋅⎝4⋅x  - 24⋅x  + 48⋅
-───────────────────────────────────────── + ──────────────────────────────────
-                   512                                         512            
-
-      ⎞
-x - 32⎠
-───────
-       
----------------------------
- 
- 
-for 4 <= x <= 6
----------------------------
-             ⎛ 4       3        2              ⎞   ⎛ 2            ⎞ ⎛   3     
-  (2⋅x - 12)⋅⎝x  - 24⋅x  + 200⋅x  - 672⋅x + 784⎠   ⎝x  - 12⋅x + 28⎠⋅⎝4⋅x  - 72
-- ────────────────────────────────────────────── - ───────────────────────────
-                       512                                              512   
-
-  2              ⎞
-⋅x  + 400⋅x - 672⎠
-──────────────────
-                  
+   2⎛ x⎞                 
+log ⎝ℯ ⎠        ⎛ x⎞     
+──────── - 6⋅log⎝ℯ ⎠ + 18
+   2                     
 ---------------------------
 ```
+
+## Product
+
+The product procedure computes the product of two random variables. In addition, the `ProductIID(X,n)` procedure can be called to compute the product of n IID random variables.
+
+### Syntax
+
+```python
+Product(X,Y)
+ProductIID(X,n)
+```
+
+### Examples
+
+```python
+In [57]: X=UniformRV(Rational(2),Rational(4))
+
+In [58]: Y=UniformRV(Rational(3),Rational(5))
+
+In [59]: # Compute the product of two random variables
+
+In [60]: Z=Product(X,Y)
+
+In [61]: Z.display()
+continuous pdf
+for 6 <= x <= 10
+---------------------------
+log(x)   log(6)
+────── - ──────
+  4        4   
+---------------------------
+ 
+ 
+for 10 <= x <= 12
+---------------------------
+  log(3)   log(5)
+- ────── + ──────
+    4        4   
+---------------------------
+ 
+ 
+for 12 <= x <= 20
+---------------------------
+  log(x)   log(2)   log(5)
+- ────── + ────── + ──────
+    4        2        4   
+---------------------------
+ 
+
+In [62]: # Compute the product of three IID random variables
+
+In [63]: Z=ProductIID(X,3)
+
+In [64]: Z.display()
+continuous pdf
+for 8 <= x <= 16
+---------------------------
+   2                             2   
+log (x)   3⋅log(2)⋅log(x)   9⋅log (2)
+─────── - ─────────────── + ─────────
+   16            8              16   
+---------------------------
+ 
+ 
+for 16 <= x <= 32
+---------------------------
+     2                              2   
+  log (x)   9⋅log(2)⋅log(x)   39⋅log (2)
+- ─────── + ─────────────── - ──────────
+     8             8              16    
+---------------------------
+ 
+ 
+for 32 <= x <= 64
+---------------------------
+   2                             2   
+log (x)   3⋅log(2)⋅log(x)   9⋅log (2)
+─────── - ─────────────── + ─────────
+   16            4              4    
+---------------------------
+```
+
+
+
+
