@@ -270,6 +270,12 @@ X.trans_mat(n,[method])
 ### Examples:
 
 ```python
+In [34]: X = MarkovChain([[.3,.3,.4,0,0],
+                 [0,.3,.3,.4,0],
+                 [0,0,.3,.3,.4],
+                 [.3,.3,.4,0,0],
+                 [.3,.3,.4,0,0]])
+
 In [35]: X3 = X.trans_mat(n=3)
 
 In [36]: matrix_display(X3,X.state_space)
