@@ -2,15 +2,19 @@
 
 APPLPy is coded in Python 2 and requires Python 2.6 or later. The software has not yet been tested for forward compatibility with Python 3. Support for Python 3 will be added in future versions. In addition to Python, APPLPy requires the following software packages:
 
-1. [SymPy](https://pypi.python.org/pypi/sympy/0.7.6)
-2. [NumPy](https://pypi.python.org/pypi/numpy/1.9.1)
-3. [Matplotlib](https://pypi.python.org/pypi/matplotlib/1.4.2)
+1. [sympy](https://pypi.python.org/pypi/sympy/)
+2. [numpy](https://pypi.python.org/pypi/numpy/)
+3. [scipy](https://pypi.python.org/pypi/scipy/)
+4. [mpmath](https://pypi.python.org/pypi/mpmath/)
+5. [matplotlib](https://pypi.python.org/pypi/matplotlib/)
+6. [seaborn](https://pypi.python.org/pypi/seaborn/)
+7. [pandas](https://pypi.python.org/pypi/pandas/)
 
 ## Anaconda
 
 [Anaconda](https://store.continuum.io/cshop/anaconda/) is a free Python distribution that includes the most commonly used scientific computing packages, including all of the dependencies for APPLPy. While not required, installing Anaconda is highly recommended. Useful packages that ship with the Anaconda distribution include [pandas](http://pandas.pydata.org/) (a data analysis package), [iPython](http://ipython.org/) (a convenient interactive shell) and iPython Notebook (a Mathematica-style notebook that allows for easy collaboration). Anaconda helps ensure that all of these packages are well integrated and up-to-date.
 
-## Downloading APPLPy
+## Installing APPLPy
 
 The latest version of APPLPy is 0.4.3, which was released on 20 July 2016. It is available for download from the [Python Package Index](https://pypi.python.org/pypi/APPLPy/0.4.3). APPLPy and its dependencies can be installed by issuing the following terminal command:
 ```shell
