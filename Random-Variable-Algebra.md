@@ -69,7 +69,7 @@ for -oo <= x <= 0
 
 ### Syntax and Behavior
 
-The `*` and `/` operators are set to perform products and scaling of random variables. When a random variable is passed on either side of the operator, the `Product(X,Y)` command (described below) is called to compute the product of the two random variables. If a constant is passed one on side of the operator, the random variable will be scaled by the magnitude of the constant. Additionally, the `**` operator can be used to compute the product of n IID random variables.
+The `*` and `/` operators are set to perform products and scaling of random variables. When a random variable is passed on either side of the operator, the `Product(X,Y)` command (described below) is called to compute the product of the two random variables. If a constant is passed one on side of the operator, the random variable will be scaled by the magnitude of the constant. Additionally, the `**` operator can be used to compute a transformation by x^n.
 
 ### Examples
 
@@ -119,36 +119,18 @@ for 1/4 <= x <= 3/4
 2
 ---------------------------
 
-In [31]: # Compute the product of 3 IID random variables
+In [31]: # Compute the transformation of a random variable by X^3
 
 In [32]: Z=U**3
 
 In [33]: Z.display()
 continuous pdf
-for 1 <= x <= 3
+for 1 <= x <= 27
 ---------------------------
-   2   
-log (x)
-───────
-   16  
----------------------------
- 
- 
-for 3 <= x <= 9
----------------------------
-     2                             2   
-  log (x)   3⋅log(3)⋅log(x)   3⋅log (3)
-- ─────── + ─────────────── - ─────────
-     8             8              16   
----------------------------
- 
- 
-for 9 <= x <= 27
----------------------------
-   2                             2   
-log (x)   3⋅log(3)⋅log(x)   9⋅log (3)
-─────── - ─────────────── + ─────────
-   16            8              16   
+  1   
+──────
+   2/3
+6⋅x   
 ---------------------------
 
 ```
