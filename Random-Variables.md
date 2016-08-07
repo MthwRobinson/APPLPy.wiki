@@ -225,7 +225,78 @@ for 4 <= x <= 6
 ---------------------------
  
 
-In [5]: T.latex()
-Out[5]: '\\begin{cases} \\frac{2 x}{15} - 0.133333333333333 & \\text{for}\\: x \\geq 1 \\\\- \\frac{x}{5} + 1.2 & \\text{for}\\: x \\geq 4 \\\\0 & \\text{otherwise} \\end{cases}'
+In [5]: print T.latex()
+Out[5]: \begin{cases} \frac{2 x}{15} - 0.133333333333333 & \text{for}\: x \geq 1 \\- \frac{x}{5} + 1.2 & \text{for}\: x \geq 4 \\0 & \text{otherwise} \end{cases}
+```
+
+## Simplifying Random Variables
+
+Sympy occasionally returns output that is not fully simplified. For instance, Sympy sometimes fails to simplify log(exp(x)) to x. The simplify command performs additional simplification on APPLPy random variables that is more robust than the built-in Sympy simplification routines.
+
+### Syntax
+```python
+X.simplify()
+```
+
+### Examples:
+
+```python
+In [88]: U=UniformRV(Rational(1),Rational(2))
+
+In [89]: Z = ConvolutionIID(U,3)
+
+In [90]: Z.display()
+continuous pdf
+for 3 <= x <= 4
+---------------------------
+   2⎛ x⎞                
+log ⎝ℯ ⎠        ⎛ x⎞   9
+──────── - 3⋅log⎝ℯ ⎠ + ─
+   2                   2
+---------------------------
+ 
+ 
+for 4 <= x <= 5
+---------------------------
+     2⎛ x⎞        ⎛ x⎞   39
+- log ⎝ℯ ⎠ + 9⋅log⎝ℯ ⎠ - ──
+                         2 
+---------------------------
+ 
+ 
+for 5 <= x <= 6
+---------------------------
+   2⎛ x⎞                 
+log ⎝ℯ ⎠        ⎛ x⎞     
+──────── - 6⋅log⎝ℯ ⎠ + 18
+   2                     
+---------------------------
+
+In [91]: Z.simplify()
+continuous pdf
+for 3 <= x <= 4
+---------------------------
+ 2          
+x          9
+── - 3⋅x + ─
+2          2
+---------------------------
+ 
+ 
+for 4 <= x <= 5
+---------------------------
+   2         39
+- x  + 9⋅x - ──
+             2 
+---------------------------
+ 
+ 
+for 5 <= x <= 6
+---------------------------
+ 2           
+x            
+── - 6⋅x + 18
+2            
+---------------------------
 ```
 
