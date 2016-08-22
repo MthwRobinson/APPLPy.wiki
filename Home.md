@@ -16,6 +16,7 @@ The current capabilities of APPLPy include:
 7. Bootstrapping data sets
 8. Bayesian inference with ad-hoc prior distributions
 9. Computation of distributions for M/M/s queues
+10. Discrete Time Markov Chains
 
 ## How is APPLPy Used?
 
